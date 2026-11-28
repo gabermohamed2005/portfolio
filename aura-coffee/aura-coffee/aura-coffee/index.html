@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Coffee Roasters — Small-batch coffee, roasted weekly</title>
+<style>
+  :root{
+    --bg:#faf6f0; --ink:#2b2118; --accent:#b0662a; --accent-dark:#8a4f1e;
+    --card:#ffffff; --muted:#7a6c5f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+    padding:18px 6vw;background:rgba(250,246,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e8ddd0}
+  .logo{font-size:1.4rem;letter-spacing:.12em;text-transform:uppercase}
+  .logo span{color:var(--accent)}
+  nav a{margin-left:28px;text-decoration:none;color:var(--ink);font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.9rem;letter-spacing:.04em}
+  nav a:hover{color:var(--accent)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 34px;border-radius:999px;text-decoration:none;
+    font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:.03em;transition:background .2s,transform .2s;border:0;cursor:pointer}
+  .btn:hover{background:var(--accent-dark);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+
+  .hero{min-height:100vh;display:flex;align-items:center;padding:120px 6vw 60px;
+    background:radial-gradient(ellipse 80% 60% at 70% 20%,#f3e3cf 0%,var(--bg) 65%)}
+  .hero-inner{max-width:640px}
+  .eyebrow{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.22em;
+    font-size:.78rem;color:var(--accent);margin-bottom:18px;font-weight:700}
+  h1{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.08;margin-bottom:24px}
+  .hero p{font-size:1.15rem;color:var(--muted);margin-bottom:36px;max-width:480px}
+  .hero .btn{margin-right:14px;margin-bottom:10px}
+
+  section{padding:96px 6vw}
+  .section-head{max-width:620px;margin:0 auto 56px;text-align:center}
+  h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:14px}
+  .section-head p{color:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px;max-width:1100px;margin:0 auto}
+  .card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(43,33,24,.07);transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(43,33,24,.12)}
+  .card .swatch{height:150px}
+  .card .body{padding:24px}
+  .card h3{font-size:1.2rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.95rem;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+  .price{margin-top:14px;font-weight:700;color:var(--accent);font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1050px;margin:0 auto}
+  .story .art{height:380px;border-radius:22px;background:linear-gradient(135deg,#c98a4b,#6f4520)}
+  .story h2{margin-bottom:18px}
+  .story p{color:var(--muted);margin-bottom:16px}
+  .stats{display:flex;gap:40px;margin-top:28px}
+  .stat b{display:block;font-size:1.9rem;color:var(--accent)}
+  .stat span{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.85rem;color:var(--muted)}
+
+  .quotes{background:#f1e7da}
+  blockquote{background:var(--card);border-radius:18px;padding:30px;box-shadow:0 6px 24px rgba(43,33,24,.06)}
+  blockquote p{font-style:italic;margin-bottom:16px}
+  blockquote footer{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.85rem;color:var(--muted)}
+
+  .contact{text-align:center;max-width:640px;margin:0 auto}
+  form{display:grid;gap:14px;margin-top:36px;text-align:left}
+  input,textarea{padding:15px 18px;border:1px solid #d9cbb8;border-radius:12px;font-size:1rem;font-family:inherit;background:#fff;width:100%}
+  input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+  textarea{min-height:120px;resize:vertical}
+
+  footer.site{padding:40px 6vw;text-align:center;color:var(--muted);font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.85rem;border-top:1px solid #e8ddd0}
+
+  @media(max-width:760px){
+    nav{display:none}
+    .story{grid-template-columns:1fr}
+    .story .art{height:240px}
+    .stats{gap:24px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Aura<span>Coffee</span></div>
+  <nav class="sans">
+    <a href="#beans">Beans</a>
+    <a href="#story">Our Story</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow sans">Small-batch · Roasted weekly</p>
+    <h1>Coffee worth slowing down for.</h1>
+    <p>We roast single-origin beans in small batches every Thursday and ship them the same day, so your cup always tastes like the farm it came from.</p>
+    <a class="btn" href="#beans">Shop the roast</a>
+    <a class="btn ghost" href="#story">Meet the roasters</a>
+  </div>
+</div>
+
+<section id="beans">
+  <div class="section-head">
+    <p class="eyebrow sans">This week's roast</p>
+    <h2>Three origins, one obsession</h2>
+    <p>Every bag is roasted to order and stamped with its roast date. No warehouse coffee, ever.</p>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <div class="swatch" style="background:linear-gradient(135deg,#a05c2c,#5d3312)"></div>
+      <div class="body">
+        <h3>Yirgacheffe Dawn</h3>
+        <p>Ethiopia · washed · jasmine, bergamot and a honey finish. Light roast.</p>
+        <p class="price">$18 / 250g</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="swatch" style="background:linear-gradient(135deg,#7c4a21,#3c2210)"></div>
+      <div class="body">
+        <h3>Huila Reserve</h3>
+        <p>Colombia · high-grown · caramel, red apple and cocoa. Medium roast.</p>
+        <p class="price">$16 / 250g</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="swatch" style="background:linear-gradient(135deg,#54301a,#241207)"></div>
+      <div class="body">
+        <h3>Sumatra Night</h3>
+        <p>Indonesia · wet-hulled · dark chocolate, cedar and spice. Dark roast.</p>
+        <p class="price">$17 / 250g</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="story">
+  <div class="story">
+    <div class="art" role="img" aria-label="Roasted coffee beans"></div>
+    <div>
+      <p class="eyebrow sans">Our story</p>
+      <h2>From a garage roaster to your kitchen</h2>
+      <p>Aura started in 2019 with a secondhand 5kg roaster and a stubborn idea: fresh coffee should not be a luxury. Today we work directly with eleven farms and still roast every batch ourselves.</p>
+      <p>We taste every lot before it ships. If it does not make us smile, it does not make the bag.</p>
+      <div class="stats">
+        <div class="stat"><b>11</b><span>partner farms</span></div>
+        <div class="stat"><b>48h</b><span>roast to door</span></div>
+        <div class="stat"><b>6k+</b><span>weekly drinkers</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="quotes">
+  <div class="section-head">
+    <p class="eyebrow sans">Reviews</p>
+    <h2>What the regulars say</h2>
+  </div>
+  <div class="grid">
+    <blockquote>
+      <p>"The Yirgacheffe made my kitchen smell like a proper cafe. I cancelled my subscription with the big brand the same week."</p>
+      <footer>— Mariam S., Alexandria</footer>
+    </blockquote>
+    <blockquote>
+      <p>"Roasted Thursday, brewing Saturday. You can taste the difference freshness makes, full stop."</p>
+      <footer>— Daniel K., Cairo</footer>
+    </blockquote>
+    <blockquote>
+      <p>"Ordered for our office of twelve. Now the 10am meeting is everyone's favorite meeting."</p>
+      <footer>— Lena R., Remote team</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <p class="eyebrow sans">Wholesale & hello</p>
+    <h2>Let's talk coffee</h2>
+    <p style="color:var(--muted)">Cafes, offices and the curious: tell us what you need and we reply within a day.</p>
+    <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks — we will be in touch!';">
+      <input type="text" placeholder="Your name" required>
+      <input type="email" placeholder="Email address" required>
+      <textarea placeholder="What can we brew for you?"></textarea>
+      <button class="btn" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+
+<footer class="site">
+  Aura Coffee Roasters · Demo website · Designed and built as a sample project
+</footer>
+
+</body>
+</html>
