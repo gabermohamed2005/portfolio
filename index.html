@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaber Mohamed — Web Design Samples</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;background:#0f141b;color:#eef2f6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 5vw}
+  main{max-width:860px;width:100%}
+  .eyebrow{letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;color:#7dd3a8;font-weight:700;margin-bottom:14px}
+  h1{font-size:clamp(1.8rem,4.5vw,2.8rem);margin-bottom:10px}
+  p.sub{color:#9aa7b4;margin-bottom:40px;max-width:560px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  a.card{display:block;background:#171f29;border:1px solid #26313d;border-radius:18px;padding:28px;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+  a.card:hover{transform:translateY(-4px);border-color:#7dd3a8}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:#22303d;color:#9fc5e8;margin-bottom:16px}
+  a.card h2{font-size:1.3rem;margin-bottom:8px}
+  a.card p{color:#9aa7b4;font-size:.95rem}
+  .go{margin-top:18px;color:#7dd3a8;font-weight:600;font-size:.9rem}
+  footer{margin-top:48px;color:#5d6b7a;font-size:.82rem}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Sample work · Web design &amp; development</p>
+  <h1>Gaber Mohamed</h1>
+  <p class="sub">Two live demo projects, designed and built from scratch with HTML, CSS and JavaScript. Fully responsive, in English and Arabic (RTL).</p>
+  <div class="grid">
+    <a class="card" href="./aura-coffee/">
+      <span class="tag">Landing page · English</span>
+      <h2>Aura Coffee Roasters</h2>
+      <p>Small-batch coffee brand landing page: hero, product cards, story, reviews, contact form.</p>
+      <p class="go">Open the site &rarr;</p>
+    </a>
+    <a class="card" href="./nile-properties/">
+      <span class="tag">Business site · Arabic RTL</span>
+      <h2>النيل للعقارات</h2>
+      <p dir="rtl">موقع شركة عقارات: بحث، عرض مشاريع، مميزات، ودعوة لحجز مكالمة — تصميم عربي كامل من اليمين للشمال.</p>
+      <p class="go">Open the site &rarr;</p>
+    </a>
+  </div>
+  <footer>Both projects are honest spec work: fictional brands built as portfolio samples.</footer>
+</main>
+</body>
+</html>
