@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>النيل للعقارات — سكنك الجديد يبدأ من هنا</title>
+<style>
+  :root{
+    --bg:#f7f9fb; --ink:#12283c; --accent:#0e7a5f; --accent-dark:#0a5c48;
+    --card:#ffffff; --muted:#5b6b7a; --gold:#c9a24b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+  h1,h2,h3{font-weight:800}
+
+  header{position:fixed;top:0;right:0;left:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+    padding:16px 6vw;background:rgba(247,249,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e3e9ef}
+  .logo{font-size:1.35rem;font-weight:800}
+  .logo span{color:var(--accent)}
+  nav a{margin-right:26px;text-decoration:none;color:var(--ink);font-size:.95rem;font-weight:600}
+  nav a:hover{color:var(--accent)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:13px 32px;border-radius:999px;text-decoration:none;
+    font-weight:700;transition:background .2s,transform .2s;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+  .btn:hover{background:var(--accent-dark);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+
+  .hero{min-height:100vh;display:flex;align-items:center;padding:130px 6vw 70px;
+    background:linear-gradient(215deg,#dcefe9 0%,var(--bg) 55%)}
+  .hero-inner{max-width:640px}
+  .eyebrow{display:inline-block;background:#dff0ea;color:var(--accent-dark);border-radius:999px;
+    padding:6px 18px;font-size:.85rem;font-weight:700;margin-bottom:20px}
+  h1{font-size:clamp(2.2rem,5.5vw,3.8rem);line-height:1.25;margin-bottom:22px}
+  .hero p{font-size:1.15rem;color:var(--muted);margin-bottom:34px;max-width:520px}
+  .hero .btn{margin-left:12px;margin-bottom:10px}
+
+  .search-box{max-width:900px;margin:-40px auto 0;background:#fff;border-radius:20px;box-shadow:0 14px 44px rgba(18,40,60,.12);
+    padding:22px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;position:relative;z-index:5}
+  .search-box select,.search-box input{padding:13px 16px;border:1px solid #d7e0e8;border-radius:12px;font-size:.95rem;font-family:inherit;background:#fff;width:100%}
+
+  section{padding:90px 6vw}
+  .section-head{max-width:640px;margin:0 auto 52px;text-align:center}
+  h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:12px}
+  .section-head p{color:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px;max-width:1150px;margin:0 auto}
+  .card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(18,40,60,.07);transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 16px 42px rgba(18,40,60,.13)}
+  .card .photo{height:180px;position:relative}
+  .badge{position:absolute;top:14px;right:14px;background:var(--gold);color:#fff;font-size:.78rem;font-weight:700;padding:5px 14px;border-radius:999px}
+  .card .body{padding:22px}
+  .card h3{font-size:1.15rem;margin-bottom:6px}
+  .card .loc{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+  .specs{display:flex;gap:16px;color:var(--muted);font-size:.85rem;border-top:1px solid #edf1f5;padding-top:12px}
+  .price{margin-top:14px;font-weight:800;color:var(--accent);font-size:1.1rem}
+
+  .why{background:#eaf3f0}
+  .why .card{padding:28px;text-align:center}
+  .why .icon{width:58px;height:58px;margin:0 auto 16px;border-radius:16px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff}
+  .why p{color:var(--muted);font-size:.95rem}
+
+  .cta-band{background:linear-gradient(120deg,var(--accent),var(--accent-dark));color:#fff;text-align:center;border-radius:26px;
+    max-width:1000px;margin:0 auto;padding:64px 8vw}
+  .cta-band h2{margin-bottom:12px}
+  .cta-band p{opacity:.9;margin-bottom:30px}
+  .cta-band .btn{background:#fff;color:var(--accent-dark)}
+
+  footer.site{padding:36px 6vw;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid #e3e9ef}
+
+  @media(max-width:820px){
+    nav{display:none}
+    .search-box{grid-template-columns:1fr;margin:-24px 4vw 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">النيل <span>للعقارات</span></div>
+  <nav>
+    <a href="#projects">المشاريع</a>
+    <a href="#why">ليه إحنا</a>
+    <a href="#contact">تواصل معانا</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">شقق وفلل في قلب الإسكندرية والقاهرة الجديدة</span>
+    <h1>سكنك الجديد يبدأ من هنا</h1>
+    <p>بنساعدك تلاقي البيت المناسب بميزانيتك، من أول المعاينة لحد استلام المفاتيح. بدون عمولة مخفية وبدون صداع.</p>
+    <a class="btn" href="#projects">شوف المشاريع</a>
+    <a class="btn ghost" href="#contact">كلمنا على واتساب</a>
+  </div>
+</div>
+
+<form class="search-box" onsubmit="event.preventDefault();">
+  <input type="text" placeholder="ابحث باسم المنطقة أو المشروع">
+  <select><option>شقة</option><option>فيلا</option><option>دوبلكس</option><option>محل تجاري</option></select>
+  <select><option>حتى ١ مليون</option><option>١ – ٢ مليون</option><option>٢ – ٥ مليون</option><option>أكتر من ٥ مليون</option></select>
+  <button class="btn" type="submit">ابحث</button>
+</form>
+
+<section id="projects">
+  <div class="section-head">
+    <span class="eyebrow">متاح دلوقتي</span>
+    <h2>مشاريع مختارة بعناية</h2>
+    <p>كل مشروع بنراجعه قانونيًا وهندسيًا قبل ما ينزل على موقعنا.</p>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <div class="photo" style="background:linear-gradient(135deg,#7fb8a4,#3d7263)"><span class="badge">تسليم فوري</span></div>
+      <div class="body">
+        <h3>كمبوند جاردينيا هايتس</h3>
+        <p class="loc">القاهرة الجديدة — التجمع الخامس</p>
+        <div class="specs"><span>٣ غرف</span><span>٢ حمام</span><span>١٦٥ م²</span></div>
+        <p class="price">٢,٤٥٠,٠٠٠ جنيه</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="photo" style="background:linear-gradient(135deg,#5d8fb0,#2c4d68)"><span class="badge">فيو بحر</span></div>
+      <div class="body">
+        <h3>أبراج سان ستيفانو ريزيدنس</h3>
+        <p class="loc">الإسكندرية — سان ستيفانو</p>
+        <div class="specs"><span>٢ غرفة</span><span>٢ حمام</span><span>١٢٠ م²</span></div>
+        <p class="price">٣,٩٠٠,٠٠٠ جنيه</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="photo" style="background:linear-gradient(135deg,#a88e5a,#6b5a33)"><span class="badge">قسط على ٧ سنين</span></div>
+      <div class="body">
+        <h3>فلل لافيستا هيلز</h3>
+        <p class="loc">الشيخ زايد — مدخل ٢</p>
+        <div class="specs"><span>٤ غرف</span><span>٣ حمام</span><span>٣٢٠ م²</span></div>
+        <p class="price">٨,٧٥٠,٠٠٠ جنيه</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="section-head">
+    <span class="eyebrow">ليه تختارنا</span>
+    <h2>راحة بالك أهم من البيعة</h2>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">✓</div>
+      <h3>أوراق مضمونة</h3>
+      <p>محامينا بيراجعوا كل عقد وسند ملكية قبل ما نشترط عليك أي مقدم.</p>
+    </div>
+    <div class="card">
+      <div class="icon">$</div>
+      <h3>بدون عمولة مخفية</h3>
+      <p>السعر اللي تشوفه هو السعر النهائي. أي مصاريف بنقولها من أول مكالمة.</p>
+    </div>
+    <div class="card">
+      <div class="icon">★</div>
+      <h3>معاينة مجانية</h3>
+      <p>عربيتنا توصلك للمشروع وترجعك، وفريقنا معاك خطوة بخطوة.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="cta-band">
+    <h2>جاهز تلاقي بيتك؟</h2>
+    <p>سيب رقمك وواحد من فريقنا هيكلمك في نفس اليوم يفهم احتياجك ويقترح عليك أنسب الاختيارات.</p>
+    <a class="btn" href="#">احجز مكالمة مجانية</a>
+  </div>
+</section>
+
+<footer class="site">
+  النيل للعقارات · موقع تجريبي · تم تصميمه وتطويره كنموذج عمل
+</footer>
+
+</body>
+</html>
